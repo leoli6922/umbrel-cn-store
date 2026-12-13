@@ -1,0 +1,27 @@
+manifestVersion: 1
+id: cn-tailscale
+name: Tailscale（国内镜像）
+tagline: Zero config VPN to access your Umbrel from anywhere
+icon: https://svgur.com/i/9dT.svg
+category: networking
+version: "v1.106.4"
+description: >-
+  Tailscale 国内镜像版：功能与官方商店完全一致，仅将 Docker 镜像地址替换为可访问的国内加速源，解决 registry-1.docker.io 超时问题。
+
+
+  Tailscale is zero config VPN that creates a secure network between your Umbrel and your other devices. Even when separated by firewalls or subnets, Tailscale just works.
+developer: Tailscale Inc.（镜像由社区加速）
+website: https://tailscale.com/
+submitter: Community
+submission: https://github.com/getumbrel/umbrel-apps
+repo: https://github.com/tailscale/tailscale
+support: https://tailscale.com/contact/support
+port: 8240
+gallery:
+  - https://i.imgur.com/yyVG0Jb.jpeg
+releaseNotes: >-
+  基于官方 v1.106.4 版本，镜像地址改用 docker.1ms.run 国内加速源。
+dependencies: []
+path: ""
+deterministicPassword: false
+torOnly: false
