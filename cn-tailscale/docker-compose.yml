@@ -1,0 +1,35 @@
+version: "3.7"
+
+services:
+  web:
+    network_mode: "host"
+    image: docker.1ms.run/tailscale/tailscale:v1.106.4
+    restart: on-failure
+    stop_grace_period: 1m
+    environment:
+      - TS_DEBUG_FIREWALL_MODE=nftables
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    command:
+      - sh
+      - -c
+      - |
+        tailscale web --listen 0.0.0.0:8240 &
+
+        (
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30; do
+            if tailscale set --accept-routes=false >/dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "Warning: failed to disable Tailscale accept-routes; continuing"
+        ) &
+
+        exec tailscaled
+    volumes:
+      - ${APP_DATA_DIR}/data:/var/lib
