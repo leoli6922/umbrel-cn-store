@@ -1,0 +1,27 @@
+manifestVersion: 1
+id: cn-jellyfin
+name: Jellyfin（国内镜像）
+tagline: The Free Software Media System
+icon: https://svgur.com/i/8Ws.svg
+category: media
+version: "12.4"
+port: 8096
+description: >-
+  Jellyfin 国内镜像版：功能与官方商店完全一致，仅将 Docker 镜像地址替换为可访问的国内加速源，解决 registry-1.docker.io 超时问题。
+
+
+  Jellyfin is the volunteer-built media solution that puts you in control of your media. Stream to any device from your own server.
+developer: Jellyfin（镜像由社区加速）
+website: https://jellyfin.org/
+submitter: Community
+submission: https://github.com/getumbrel/umbrel-apps
+repo: https://github.com/jellyfin/jellyfin
+support: https://github.com/jellyfin/jellyfin/issues
+gallery:
+  - https://i.imgur.com/yyVG0Jb.jpeg
+releaseNotes: >-
+  基于官方 12.4 版本，镜像地址改用 docker.1ms.run 国内加速源。
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
